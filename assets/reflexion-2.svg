@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 9" fill="none">
+  <rect width="16" height="9" fill="url(#gradR2)"/>
+  <defs>
+    <linearGradient id="gradR2" x1="0" y1="0" x2="16" y2="9" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2A2F3A"/>
+      <stop offset="100%" stop-color="#1F2328"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Libros de historia + balanza -->
+  <g fill="#E8EAED">
+    <!-- Pila de libros -->
+    <g transform="translate(5, 3.5)">
+      <path d="M0 0h6v3.5h-6z" fill="#3A4150" stroke="#4A5263" stroke-width="0.3"/>
+      <path d="M0 0h6" stroke="#4A5263" stroke-width="0.2"/>
+      <path d="M0 1.2h6" stroke="#4A5263" stroke-width="0.2"/>
+      <path d="M0 2.4h6" stroke="#4A5263" stroke-width="0.2"/>
+      <!-- Lomos -->
+      <rect x="0.3" y="0.3" width="0.8" height="2.9" fill="#F5C451" opacity="0.3"/>
+      <rect x="1.3" y="0.3" width="0.7" height="2.9" fill="#8AA4FF" opacity="0.3"/>
+      <rect x="2.2" y="0.3" width="0.9" height="2.9" fill="#6EE7B7" opacity="0.3"/>
+      <rect x="3.3" y="0.3" width="0.6" height="2.9" fill="#D8B4FE" opacity="0.3"/>
+      <rect x="4.1" y="0.3" width="0.8" height="2.9" fill="#FDBA74" opacity="0.3"/>
+      <rect x="5.1" y="0.3" width="0.6" height="2.9" fill="#F9A8D4" opacity="0.3"/>
+    </g>
+    
+    <!-- Balanza de justicia -->
+    <g transform="translate(11, 3)" fill="none" stroke="#E8EAED" stroke-width="0.5">
+      <path d="M0 0v-2.5"/>
+      <path d="M-2 -2.5h4"/>
+      <circle cx="-2" cy="-2.5" r="0.6" fill="#3A4150" stroke="#4A5263" stroke-width="0.2"/>
+      <circle cx="2" cy="-2.5" r="0.6" fill="#3A4150" stroke="#4A5263" stroke-width="0.2"/>
+      <line x1="-2" y1="-2.5" x2="-2" y2="-3.5"/>
+      <line x1="2" y1="-2.5" x2="2" y2="-3.5"/>
+      <line x1="-1.5" y1="-2.5" x2="-1.5" y2="-3.5" stroke="#8AA4FF" stroke-width="0.3"/>
+      <line x1="1.5" y1="-2.5" x2="1.5" y2="-3.5" stroke="#8AA4FF" stroke-width="0.3"/>
+    </g>
+  </g>
+  
+  <!-- Acento dorado/ámbar -->
+  <g fill="#F5C451" opacity="0.25">
+    <circle cx="3" cy="7" r="1.2"/>
+    <circle cx="13" cy="2" r="0.8"/>
+  </g>
+  
+  <!-- Signo de interrogación sutil -->
+  <text x="8" y="6" font-family="Georgia, serif" font-size="3" fill="#E8EAED" text-anchor="middle" opacity="0.15" font-weight="bold">?</text>
+</svg>

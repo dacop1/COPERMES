@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 9" fill="none">
+  <rect width="16" height="9" fill="url(#gradR1)"/>
+  <defs>
+    <linearGradient id="gradR1" x1="0" y1="0" x2="16" y2="9" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1F2328"/>
+      <stop offset="100%" stop-color="#2A2F3A"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Manos blancas (símbolo Ermua) -->
+  <g fill="#E8EAED">
+    <!-- Mano izquierda -->
+    <path d="M5.5 6.5c-.3 0-.5-.2-.5-.5v-2c0-.3.2-.5.5-.5h1.5c.3 0 .5.2.5.5v2c0 .3-.2.5-.5.5h-1.5z"/>
+    <path d="M5.5 4.5v-1.5c0-.3-.2-.5-.5-.5h-.5c-.3 0-.5.2-.5.5v1.5"/>
+    <path d="M5.5 3.5c-.4 0-.7.3-.7.7v.5c0 .4.3.7.7.7h.5c.4 0 .7-.3.7-.7v-.5c0-.4-.3-.7-.7-.7h-.5z"/>
+    <path d="M5.5 5.2c-.3 0-.5-.2-.5-.5v-.5c0-.3.2-.5.5-.5h.5c.3 0 .5.2.5.5v.5c0 .3-.2.5-.5.5h-.5z"/>
+    <path d="M5.8 6.5c-.2 0-.4-.1-.4-.4v-.8c0-.2.1-.4.4-.4h.2c.2 0 .4.1.4.4v.8c0 .2-.1.4-.4.4h-.2z"/>
+    
+    <!-- Mano derecha (espejo) -->
+    <path d="M10.5 6.5c.3 0 .5-.2.5-.5v-2c0-.3-.2-.5-.5-.5h-1.5c-.3 0-.5.2-.5.5v2c0 .3.2.5.5.5h1.5z"/>
+    <path d="M10.5 4.5v-1.5c0-.3.2-.5.5-.5h.5c.3 0 .5.2.5.5v1.5"/>
+    <path d="M10.5 3.5c.4 0 .7.3.7.7v.5c0 .4-.3.7-.7.7h-.5c-.4 0-.7-.3-.7-.7v-.5c0-.4.3-.7.7-.7h.5z"/>
+    <path d="M10.5 5.2c.3 0 .5-.2.5-.5v-.5c0-.3-.2-.5-.5-.5h-.5c-.3 0-.5.2-.5.5v.5c0 .3.2.5.5.5h.5z"/>
+    <path d="M10.2 6.5c.2 0 .4-.1.4-.4v-.8c0-.2-.1-.4-.4-.4h-.2c-.2 0-.4.1-.4.4v.8c0 .2.1.4.4.4h.2z"/>
+    
+    <!-- Pulgares hacia abajo (unión) -->
+    <ellipse cx="8" cy="6.8" rx="0.8" ry="0.4" fill="#9AA0AA"/>
+  </g>
+  
+  <!-- Acento azul -->
+  <g fill="#8AA4FF" opacity="0.3">
+    <circle cx="3" cy="2" r="1"/>
+    <circle cx="13" cy="7" r="0.7"/>
+  </g>
+</svg>

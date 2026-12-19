@@ -3,40 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>News & Views by Copete</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="News & Views - Noticias que hacen pensar y reflexiones personales">
+    <meta name="author" content="Copete">
+    <title>News & Views - Inicio</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 </head>
 <body>
+    <!-- ============================================
+         CABECERA PRINCIPAL
+         ============================================ -->
+    <header class="cabecera-principal">
+        <div class="contenedor">
+            <div class="identidad-sitio">
+                <h1 class="titulo-sitio">News <em>&</em> Views</h1>
+            </div>
+            <nav class="navegacion-principal" aria-label="Navegación principal">
+                <ul class="lista-navegacion">
+                    <li><a href="index.html" class="enlace-navegacion activo" aria-current="page">Inicio</a></li>
+                    <li><a href="noticias.html" class="enlace-navegacion">Noticias</a></li>
+                    <li><a href="reflexiones.html" class="enlace-navegacion">Reflexiones</a></li>
+                </ul>
+            </nav>
+            <div class="acciones-header">
+                <button 
+                    class="boton-tema" 
+                    id="toggle-tema" 
+                    type="button" 
+                    aria-label="Cambiar tema" 
+                    aria-pressed="false"
+                    title="Cambiar entre modo claro y oscuro"
+                >
+                    <i class="bi bi-sun-fill icono-sol" aria-hidden="true"></i>
+                    <i class="bi bi-moon-fill icono-luna" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
 
-    <!-- Caja grande que envuelve toda la página -->
-    <div class="pagina">
+    <!-- ============================================
+         CONTENIDO PRINCIPAL
+         ============================================ -->
+    <main class="contenido-principal">
+        <!-- SECCIÓN HERO -->
+        <section class="seccion-hero" aria-labelledby="titulo-hero">
+            <div class="contenedor">
+                <div class="hero-contenido">
+                    <h1 id="titulo-hero" class="titulo-hero">Bienvenido a mi rincón de pensamiento</h1>
+                    <p class="descripcion-hero">
+                        Noticias que me importan y reflexiones sobre lo que ocurre a mi alrededor.
+                    </p>
+                    <div class="hero-acciones">
+                        <a href="noticias.html" class="btn btn-primary btn-lg">Ver noticias</a>
+                        <a href="reflexiones.html" class="btn btn-outline-primary btn-lg">Leer reflexiones</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
-        <header class="cabecera">
-            <h1 class="titulo">News &amp; Views by Copete</h1>
-            <p class="descripcion">Reflexiones y noticias, con mi punto de vista.</p>
-        </header>
+    <!-- Placeholder para footer dinámico -->
+    <div class="pie-pagina-placeholder"></div>
 
-        <main>
-            <!-- Una caja por cada entrada. Copia este bloque para añadir más -->
-            <article class="entrada">
-              
-
-                <!-- Caja dentro de la caja: la noticia -->
-                <section class="noticia">
-                    <h3>La noticia</h3>
-                    <p>Resumen corto de lo que ha pasado.</p>
-                </section>
-
-               
-                </section>
-            </article>
-        </main>
-
-        <footer class="pie">
-            <p>© 2026 News &amp; Views by Copete</p>
-        </footer>
-
-    </div>
-
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="js/main.js"></script>
+    <script src="js/footer-loader.js"></script>
+    <script src="js/lightbox.js"></script>
 </body>
 </html>

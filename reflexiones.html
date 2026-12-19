@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="News & Views - Mis reflexiones y pensamientos personales">
+    <meta name="author" content="Copete">
+    <title>Reflexiones - News & Views</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+</head>
+<body>
+    <!-- ============================================
+         CABECERA PRINCIPAL
+         ============================================ -->
+    <header class="cabecera-principal">
+        <div class="contenedor">
+            <div class="identidad-sitio">
+                <h1 class="titulo-sitio">News <em>&</em> Views</h1>
+            </div>
+            <nav class="navegacion-principal" aria-label="Navegación principal">
+                <ul class="lista-navegacion">
+                    <li><a href="index.html" class="enlace-navegacion">Inicio</a></li>
+                    <li><a href="noticias.html" class="enlace-navegacion">Noticias</a></li>
+                    <li><a href="reflexiones.html" class="enlace-navegacion activo" aria-current="page">Reflexiones</a></li>
+                </ul>
+            </nav>
+            <div class="acciones-header">
+                <button 
+                    class="boton-tema" 
+                    id="toggle-tema" 
+                    type="button" 
+                    aria-label="Cambiar tema" 
+                    aria-pressed="false"
+                    title="Cambiar entre modo claro y oscuro"
+                >
+                    <i class="bi bi-sun-fill icono-sol" aria-hidden="true"></i>
+                    <i class="bi bi-moon-fill icono-luna" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+         CONTENIDO PRINCIPAL - LISTADO REFLEXIONES
+         ============================================ -->
+    <main class="contenido-principal">
+        <!-- CABECERA DE PÁGINA -->
+        <section class="seccion-cabecera-pagina">
+            <div class="contenedor">
+                <h1 class="titulo-pagina">Reflexiones</h1>
+                <p class="subtitulo-pagina">Pensamientos más largos y personales. Formato lista para leer con calma.</p>
+            </div>
+        </section>
+
+        <!-- LISTADO DE REFLEXIONES (formato lista horizontal) - SOLO LAS 2 REALES -->
+        <section class="seccion-reflexiones" aria-labelledby="titulo-listado-reflexiones">
+            <div class="contenedor">
+                <div class="recuadro-reflexiones-lista" role="list">
+                    
+                    <!-- Reflexión 1: Miguel Ángel Blanco -->
+                    <article class="tarjeta-reflexion tarjeta-reflexion--lista" role="listitem">
+                        <div class="tarjeta-reflexion-imagen">
+                            <img src="https://www.fmiguelangelblanco.es/media/GFS-003-Mani-Miguel-%C3%81ngel.jpg" alt="Manifestación del Espíritu de Ermua: multitud con las manos pintadas de blanco en recuerdo de Miguel Ángel Blanco" loading="lazy">
+                        </div>
+                        <div class="tarjeta-reflexion-contenido">
+                            <span class="etiqueta-tipo etiqueta-tipo--personal">Reflexión personal</span>
+                            <h2 class="tarjeta-reflexion-titulo">
+                                <a href="articulos-reflexiones/articulo-reflexion-1.html" class="enlace-titulo">Miguel Ángel Blanco: del recuerdo colectivo al olvido generacional</a>
+                            </h2>
+                            <div class="tarjeta-reflexion-meta">
+                                <time datetime="2026-12-15">15 dic 2026</time>
+                                <span class="separador-meta" aria-hidden="true">&bull;</span>
+                                <span class="tiempo-lectura">12 min lectura</span>
+                            </div>
+                            <p class="tarjeta-reflexion-extracto">
+                                Casi tres décadas después, seis de cada diez jóvenes no saben identificar quién fue Miguel Ángel Blanco. El espíritu de Ermua se desvanece mientras el debate político relega a las víctimas. Recordar no es ideología, es compromiso moral.
+                            </p>
+                            <footer class="tarjeta-reflexion-pie">
+                                <a href="articulos-reflexiones/articulo-reflexion-1.html" class="btn btn-outline-primary">Leer completa &rarr;</a>
+                            </footer>
+                        </div>
+                    </article>
+
+                    <!-- Reflexión 2: El comunismo -->
+                    <article class="tarjeta-reflexion tarjeta-reflexion--lista" role="listitem">
+                        <div class="tarjeta-reflexion-imagen">
+                            <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Flag_of_USSR.jpg" alt="Bandera de la Unión Soviética: hoz y martillo dorados sobre fondo rojo" loading="lazy">
+                        </div>
+                        <div class="tarjeta-reflexion-contenido">
+                            <span class="etiqueta-tipo etiqueta-tipo--pregunta">Pregunta abierta</span>
+                            <h2 class="tarjeta-reflexion-titulo">
+                                <a href="articulos-reflexiones/articulo-reflexion-2.html" class="enlace-titulo">El comunismo: cuando una promesa de igualdad termina convirtiéndose en una tragedia humana</a>
+                            </h2>
+                            <div class="tarjeta-reflexion-meta">
+                                <time datetime="2026-12-10">10 dic 2026</time>
+                                <span class="separador-meta" aria-hidden="true">&bull;</span>
+                                <span class="tiempo-lectura">10 min lectura</span>
+                            </div>
+                            <p class="tarjeta-reflexion-extracto">
+                                De Stalin a Mao, de Pol Pot a los Castro: todos los intentos históricos terminaron en autoritarismo, hambre y represión. ¿Por qué una ideología que promete igualdad produce sistemáticamente lo contrario? La dignidad humana no se negocia por promesas de futuro.
+                            </p>
+                            <footer class="tarjeta-reflexion-pie">
+                                <a href="articulos-reflexiones/articulo-reflexion-2.html" class="btn btn-outline-primary">Leer completa &rarr;</a>
+                            </footer>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Placeholder para footer dinámico -->
+    <div class="pie-pagina-placeholder"></div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="js/main.js"></script>
+    <script src="js/footer-loader.js"></script>
+    <script src="js/lightbox.js"></script>
+</body>
+</html>
