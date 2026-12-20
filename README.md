@@ -45,16 +45,12 @@
 | Acento hover | `#A3B8FF` | `--color-primario-hover` |
 | Acento fondo | `#1E2A4A` | `--color-primario-claro` |
 
-### Etiquetas de categoría (adaptadas a ambos modos)
+### Etiquetas de tipo (adaptadas a ambos modos)
 
-| Categoría | Claro (bg/text) | Oscuro (bg/text) |
-|-----------|-----------------|------------------|
-| Tecnología | `#FFF1C9` / `#8A5A00` | `#3A2E0D` / `#F5C451` |
-| Ciencia | `#E8F5E9` / `#2E7D32` | `#0D3A1E` / `#6EE7B7` |
-| Sociedad | `#E3F2FD` / `#1565C0` | `#0D2A3A` / `#93C5FD` |
-| Filosofía | `#F3E8FF` / `#7B2FF7` | `#2A0D3A` / `#D8B4FE` |
-| Salud | `#FCE4EC` / `#C2185B` | `#3A0D22` / `#F9A8D4` |
-| Creatividad | `#FFF3E0` / `#E65100` | `#3A220D` / `#FDBA74` |
+| Tipo | Claro (bg/text) | Oscuro (bg/text) | Variables CSS |
+|------|-----------------|------------------|---------------|
+| Reflexión personal | `#FFF1C9` / `#8A5A00` | `#3A2E0D` / `#F5C451` | `--color-etiqueta-personal-bg` / `--color-etiqueta-personal-text` |
+| Pregunta abierta | `#E3F2FD` / `#1565C0` | `#0D2A3A` / `#93C5FD` | `--color-etiqueta-pregunta-bg` / `--color-etiqueta-pregunta-text` |
 
 ---
 
@@ -78,8 +74,8 @@
 ### Estructura del botón
 ```html
 <button class="boton-tema" id="toggle-tema" aria-label="Cambiar tema" aria-pressed="false">
-  <svg class="icono-sol">...</svg>   <!-- visible en modo claro -->
-  <svg class="icono-luna">...</svg>  <!-- visible en modo oscuro -->
+  <i class="bi bi-sun-fill icono-sol" aria-hidden="true"></i>   <!-- visible en modo claro -->
+  <i class="bi bi-moon-fill icono-luna" aria-hidden="true"></i>  <!-- visible en modo oscuro -->
 </button>
 ```
 
@@ -101,16 +97,16 @@ News-Views-by-Copete/
 ├── README.md            # Este archivo
 ├── assets/              # Recursos estáticos
 │   ├── favicon.svg
-│   ├── noticia-1.svg    # Placeholders SVG con la paleta
-│   ├── noticia-2.svg
-│   └── noticia-3.svg
+│   ├── hero-placeholder.svg
+│   ├── reflexion-1.svg
+│   └── reflexion-2.svg
 ├── css/
 │   └── estilos.css      # Estilos completos (reset, variables, componentes, responsive)
 └── js/
     ├── inicio.js        # Tema inicial y raíz del sitio (se carga en <head>)
     ├── header-loader.js # Carga la cabecera común y marca el enlace activo
     ├── footer-loader.js # Carga el pie común
-    ├── main.js          # Plantillas, header scroll, lazy loading, animaciones
+    ├── main.js          # Plantillas, header scroll, animaciones al hacer scroll
     └── lightbox.js      # Ampliación de imágenes
 ```
 
@@ -136,41 +132,38 @@ python -m http.server 8080
 
 ## ✏️ Cómo añadir TUS noticias
 
-Edita `index.html` → busca `<section id="noticias">` → dentro de `<div class="recuadro-tarjetas">`.
+Actualmente `noticias.html` solo muestra el **skeleton de carga** (la plantilla `<template data-repetir="6">` que clona `js/main.js`).
 
-### Pasos:
-1. **Borra el `<div class="estado-vacio">`** (mensaje "No hay noticias aún")
-2. **Copia el ejemplo** del comentario HTML (`<article class="tarjeta-noticia">...`)
-3. **Pégalo tantas veces** como noticias quieras
-4. **Modifica cada tarjeta**:
-   - `src` → tu imagen en `assets/` (SVG, JPG, WebP)
-   - `alt` → descripción real (accesibilidad)
-   - `datetime` → fecha real (`YYYY-MM-DD`)
-   - Título, extracto, categoría
-   - `href` del botón → URL del artículo original
-   - `target="_blank" rel="noopener"` si es enlace externo
+Cuando quieras añadir noticias reales, crea las tarjetas dentro de `<div class="recuadro-tarjetas" id="listado-noticias">` reutilizando las clases que ya existen:
 
-### Categorías disponibles:
 ```html
-<span class="etiqueta-categoria etiqueta-categoria--tecnologia">Tecnología</span>
-<span class="etiqueta-categoria etiqueta-categoria--ciencia">Ciencia</span>
-<span class="etiqueta-categoria etiqueta-categoria--sociedad">Sociedad</span>
-<span class="etiqueta-categoria etiqueta-categoria--filosofia">Filosofía</span>
-<span class="etiqueta-categoria etiqueta-categoria--salud">Salud</span>
-<span class="etiqueta-categoria etiqueta-categoria--creatividad">Creatividad</span>
+<article class="tarjeta-noticia">
+  <div class="tarjeta-imagen">
+    <img src="assets/mi-noticia.jpg" alt="Descripción real de la imagen" loading="lazy">
+  </div>
+  <div class="tarjeta-contenido">
+    <h2 class="tarjeta-reflexion-titulo">
+      <a href="https://ejemplo.com/noticia" class="enlace-titulo" target="_blank" rel="noopener">Título de la noticia</a>
+    </h2>
+    <footer class="tarjeta-pie">
+      <span>Fecha de la noticia</span>
+    </footer>
+  </div>
+</article>
 ```
 
-> **Nueva categoría**: Añade en `css/estilos.css` → `:root` y `@media (prefers-color-scheme: dark)`:
+### Etiquetas de tipo disponibles:
+```html
+<span class="etiqueta-tipo etiqueta-tipo--personal">Reflexión personal</span>
+<span class="etiqueta-tipo etiqueta-tipo--pregunta">Pregunta abierta</span>
+```
+
+> **Nueva etiqueta**: Añade en `css/estilos.css` → `:root` y `html[data-theme="dark"]`:
 > ```css
-> --color-cat-nueva-bg: #HEX_CLARO;
-> --color-cat-nueva-text: #HEX_CLARO_TEXTO;
+> --color-etiqueta-nueva-bg: #HEX_CLARO;
+> --color-etiqueta-nueva-text: #HEX_CLARO_TEXTO;
 > ```
-> Y en modo oscuro:
-> ```css
-> --color-cat-nueva-bg: #HEX_OSCURO;
-> --color-cat-nueva-text: #HEX_OSCURO_TEXTO;
-> ```
-> Luego crea la clase `.etiqueta-categoria--nueva`.
+> Y crea la clase `.etiqueta-tipo--nueva` reutilizando esas variables en ambos temas.
 
 ---
 
@@ -191,34 +184,33 @@ Edita `index.html` → busca `<section id="noticias">` → dentro de `<div class
 | Concepto | Dónde verlo |
 |----------|-------------|
 | **Custom Properties** | `:root` — colores, spacing, tipografía, sombras, radios, transiciones |
-| **Modo oscuro automático + manual** | `@media (prefers-color-scheme: dark)` + `[data-theme]` override |
-| **Reset moderno** | `box-sizing`, `margin:0`, `font-size:62.5%` |
-| **BEM en español** | `.tarjeta-noticia`, `.tarjeta-noticia__imagen`, `.boton--principal` |
+| **Modo oscuro automático + manual** | `html[data-theme="dark"]` (lo gestiona `js/inicio.js` con `prefers-color-scheme` + `localStorage`) |
+| **Reset moderno** | `box-sizing`, `margin/ padding: 0`, `font-size: 62.5%` |
+| **Nombres de clase en español** | `.tarjeta-noticia`, `.boton-tema`, `.pie-pagina` |
 | **Mobile First** | Media queries `min-width` (768, 1024, 1280) |
 | **Clamp() fluido** | `.titulo-hero { font-size: clamp(...) }` |
 | **Grid / Flexbox** | `.recuadro-tarjetas`, header, footer |
 | **Aspect-ratio** | `.tarjeta-imagen { aspect-ratio: 16/9 }` |
-| **Focus visible** | `:focus-visible` en botones, enlaces, toggle tema |
+| **Focus visible** | `:focus-visible` en botones, enlaces, toggle tema, paginación… |
 | **Prefers-reduced-motion** | `@media (prefers-reduced-motion: reduce)` |
+| **Prefers-contrast** | `@media (prefers-contrast: high)` |
 | **Print styles** | `@media print` |
 | **Animaciones escalonadas** | `@keyframes` + `animation-delay` en `:nth-child` |
-| **Estado vacío** | `.estado-vacio` para cuando no hay contenido |
 | **Decoraciones CSS** | `::before`, `::after` para líneas, gradientes sutiles |
-| **Toggle tema animado** | `.boton-tema` con iconos sol/luna rotando |
+| **Toggle tema** | `.boton-tema` muestra sol o luna según `data-theme` |
 
-### JavaScript (`js/main.js`) — Vanilla JS Modular
+### JavaScript (`js/`) — Vanilla JS Modular
 | Concepto | Dónde verlo |
 |----------|-------------|
-| **Scope aislado** | Sin contaminar `window` |
-| **Estado centralizado** | `const estado = { headerAnterior, temaActual }` |
-| **Cacheo de DOM** | `const elementos = { cabecera, tarjetas, botonTema, html }` |
-| **Persistencia localStorage** | `guardarTema()` / `obtenerTemaGuardado()` |
+| **Scope aislado** | IIFEs en todos los scripts, sin contaminar `window` |
+| **Persistencia localStorage** | `guardarTema()` / `obtenerTemaGuardado()` en `inicio.js` |
 | **Detección sistema** | `matchMedia('(prefers-color-scheme: dark)')` |
 | **Event listeners pasivos** | `window.addEventListener('scroll', ..., { passive: true })` |
-| **IntersectionObserver** | Lazy loading fallback + animaciones on scroll |
-| **Eventos personalizados** | `dispatchEvent(new CustomEvent('tema-cambiado'))` |
-| **Accesibilidad** | `aria-pressed`, `title` dinámico, focus management |
-| **No dependencias** | Cero librerías, solo APIs nativas |
+| **IntersectionObserver** | Animaciones de entrada al hacer scroll en `main.js` |
+| **Clonado de plantillas** | `template[data-repetir]` para el skeleton de noticias |
+| **Carga de parciales** | `fetch` de `partials/header.html` y `partials/footer.html` con fallback |
+| **Accesibilidad** | `aria-pressed`, `title` dinámico, focus en lightbox, Escape para cerrar |
+| **No dependencias** | Cero librerías JS, solo APIs nativas |
 
 ---
 
@@ -235,12 +227,10 @@ Edita `css/estilos.css` → `:root`:
 ```
 Y en modo oscuro:
 ```css
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-        --color-primario: #TU_AZUL_CLARO;
-        --color-primario-hover: #TU_HOVER_CLARO;
-        --color-primario-claro: #TU_FONDO_OSCURO_AZUL;
-    }
+html[data-theme="dark"] {
+    --color-primario: #TU_AZUL_CLARO;
+    --color-primario-hover: #TU_HOVER_CLARO;
+    --color-primario-claro: #TU_FONDO_OSCURO_AZUL;
 }
 ```
 

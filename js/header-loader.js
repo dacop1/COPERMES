@@ -37,7 +37,7 @@
         cabecera.innerHTML = `
             <div class="contenedor">
                 <div class="identidad-sitio">
-                    <h1 class="titulo-sitio">News <em>&</em> Views</h1>
+                    <p class="titulo-sitio">News <em>&</em> Views</p>
                 </div>
                 <nav class="navegacion-principal" aria-label="Navegación principal">
                     <ul class="lista-navegacion"></ul>
@@ -57,7 +57,6 @@
             enlace.className = 'enlace-navegacion';
             enlace.dataset.pagina = item.archivo;
             enlace.textContent = item.texto;
-            enlace.href = new URL(item.archivo, RAIZ).href;
             li.appendChild(enlace);
             lista.appendChild(li);
         });
@@ -96,6 +95,4 @@
     } else {
         cargarCabecera();
     }
-
-    window.HeaderLoader = { cargarCabecera };
 })();

@@ -8,14 +8,14 @@
 
     function inyectarFooterFallback(contenedor) {
         contenedor.outerHTML = `
-            <footer class="pie-pagina" role="contentinfo">
+            <footer class="pie-pagina">
                 <div class="contenedor">
-                    <div class="recuadro-pie pie-minimo">
-                        <div class="pie-seccion pie-seccion--principal">
-                            <h3 class="pie-titulo">News <em>&</em> Views</h3>
+                    <div class="recuadro-pie">
+                        <div class="pie-seccion--principal">
+                            <p class="pie-titulo">News <em>&</em> Views</p>
                             <p class="pie-texto">Un espacio personal donde comparto noticias que me hacen pensar y reflexiones que surgen al procesarlas. Sin agenda, sin clickbait.</p>
                         </div>
-                        <div class="pie-seccion pie-github">
+                        <div class="pie-github">
                             <a href="https://github.com/tu-usuario" class="enlace-github" target="_blank" rel="noopener" aria-label="Mi GitHub">
                                 <i class="bi bi-github" aria-hidden="true"></i>
                                 <span>GitHub</span>
@@ -52,6 +52,4 @@
     } else {
         cargarFooter();
     }
-
-    window.FooterLoader = { cargarFooter };
 })();

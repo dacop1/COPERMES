@@ -7,6 +7,7 @@
     window.RAIZ_SITIO = new URL('../', script ? script.src : window.location.href).href;
 
     const CLAVE_TEMA = 'newsviews-tema';
+    const mediaOscuro = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
     let temaActual = 'light';
     let temaExplicito = false;
 
@@ -26,12 +27,6 @@
         }
     }
 
-    function obtenerTemaSistema() {
-        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-            ? 'dark'
-            : 'light';
-    }
-
     function sincronizarBotones() {
         const oscuro = temaActual === 'dark';
         document.querySelectorAll('#toggle-tema, .boton-tema').forEach((boton) => {
@@ -41,13 +36,9 @@
     }
 
     function aplicarTema(tema) {
-        const temaAnterior = temaActual;
         temaActual = tema === 'dark' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', temaActual);
         sincronizarBotones();
-        document.dispatchEvent(new CustomEvent('tema-cambiado', {
-            detail: { tema: temaActual, temaAnterior }
-        }));
     }
 
     function alternarTema() {
@@ -61,20 +52,19 @@
         temaExplicito = true;
         aplicarTema(temaGuardado);
     } else {
-        aplicarTema(obtenerTemaSistema());
+        aplicarTema(mediaOscuro && mediaOscuro.matches ? 'dark' : 'light');
     }
 
-    if (window.matchMedia) {
-        const media = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mediaOscuro) {
         const alCambiarSistema = (evento) => {
             if (!temaExplicito) {
                 aplicarTema(evento.matches ? 'dark' : 'light');
             }
         };
-        if (media.addEventListener) {
-            media.addEventListener('change', alCambiarSistema);
-        } else if (media.addListener) {
-            media.addListener(alCambiarSistema);
+        if (mediaOscuro.addEventListener) {
+            mediaOscuro.addEventListener('change', alCambiarSistema);
+        } else if (mediaOscuro.addListener) {
+            mediaOscuro.addListener(alCambiarSistema);
         }
     }
 
@@ -89,9 +79,6 @@
     });
 
     window.Tema = {
-        aplicar: aplicarTema,
-        alternar: alternarTema,
-        sincronizarBoton: sincronizarBotones,
-        actual: () => temaActual
+        sincronizarBoton: sincronizarBotones
     };
 })();

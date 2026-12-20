@@ -4,13 +4,8 @@
  *  - Clonado de plantillas repetidas
  *  - Header con sombra al scroll
  *  - Animaciones de entrada al scroll (IntersectionObserver)
- *  - Lazy loading nativo (fallback para navegadores antiguos)
  */
 (function () {
-    const estado = {
-        headerAnterior: 0
-    };
-
     function clonarPlantillas() {
         document.querySelectorAll('template[data-repetir]').forEach((plantilla) => {
             const veces = parseInt(plantilla.dataset.repetir, 10) || 1;
@@ -25,32 +20,8 @@
 
     function manejarScrollHeader() {
         const cabecera = document.querySelector('.cabecera-principal');
-        const scrollActual = window.scrollY;
         if (cabecera) {
-            cabecera.classList.toggle('con-sombra', scrollActual > 10);
-        }
-        estado.headerAnterior = scrollActual;
-    }
-
-    function inicializarLazyLoading() {
-        if ('loading' in HTMLImageElement.prototype) return;
-
-        const imagenes = document.querySelectorAll('img[loading="lazy"]');
-        if ('IntersectionObserver' in window) {
-            const observador = new IntersectionObserver((entradas) => {
-                entradas.forEach((entrada) => {
-                    if (entrada.isIntersecting) {
-                        const img = entrada.target;
-                        img.src = img.dataset.src || img.src;
-                        img.removeAttribute('loading');
-                        observador.unobserve(img);
-                    }
-                });
-            }, { rootMargin: '100px' });
-
-            imagenes.forEach((img) => observador.observe(img));
-        } else {
-            imagenes.forEach((img) => img.removeAttribute('loading'));
+            cabecera.classList.toggle('con-sombra', window.scrollY > 10);
         }
     }
 
@@ -59,7 +30,7 @@
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
         const elementosAnimar = document.querySelectorAll(
-            '.tarjeta-noticia, .tarjeta-reflexion, .estado-vacio, .seccion-hero, .cabecera-seccion'
+            '.tarjeta-noticia, .tarjeta-reflexion, .seccion-hero'
         );
 
         const observador = new IntersectionObserver((entradas) => {
@@ -82,7 +53,6 @@
 
     function inicializar() {
         clonarPlantillas();
-        inicializarLazyLoading();
         inicializarAnimacionScroll();
         manejarScrollHeader();
 
