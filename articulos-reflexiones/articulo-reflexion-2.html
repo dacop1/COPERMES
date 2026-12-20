@@ -99,6 +99,41 @@
                     <p>Y sus vidas merecen mucho más que una justificación ideológica.</p>
                 </div>
 
+                <!-- COMPARTIR ARTÍCULO -->
+                <section class="articulo-compartir" aria-label="Compartir artículo">
+                    <p class="compartir-titulo">Comparte este artículo</p>
+                    <button type="button" class="btn btn-primary btn-compartir" data-compartir aria-expanded="false" aria-controls="compartir-panel">
+                        <i class="bi bi-share-fill" aria-hidden="true"></i>
+                        <span>Compartir</span>
+                    </button>
+                    <div class="compartir-panel" id="compartir-panel" hidden>
+                        <div class="compartir-opciones">
+                            <a class="compartir-opcion" data-red="whatsapp" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i><span>WhatsApp</span>
+                            </a>
+                            <a class="compartir-opcion" data-red="x" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-twitter-x" aria-hidden="true"></i><span>X</span>
+                            </a>
+                            <a class="compartir-opcion" data-red="facebook" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-facebook" aria-hidden="true"></i><span>Facebook</span>
+                            </a>
+                            <a class="compartir-opcion" data-red="linkedin" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-linkedin" aria-hidden="true"></i><span>LinkedIn</span>
+                            </a>
+                            <a class="compartir-opcion" data-red="telegram" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-telegram" aria-hidden="true"></i><span>Telegram</span>
+                            </a>
+                            <a class="compartir-opcion" data-red="email">
+                                <i class="bi bi-envelope-fill" aria-hidden="true"></i><span>Correo</span>
+                            </a>
+                            <button type="button" class="compartir-opcion" data-accion="copiar">
+                                <i class="bi bi-link-45deg" aria-hidden="true"></i><span>Copiar enlace</span>
+                            </button>
+                        </div>
+                        <p class="compartir-estado" data-compartir-estado role="status" aria-live="polite"></p>
+                    </div>
+                </section>
+
                 <footer class="articulo-footer">
                     <div class="articulo-tags" aria-label="Etiquetas">
                         <span class="articulo-tag">Comunismo</span>
@@ -127,5 +162,6 @@
     <script src="../js/footer-loader.js?v=2"></script>
     <script src="../js/main.js"></script>
     <script src="../js/lightbox.js"></script>
+    <script src="../js/compartir.js"></script>
 </body>
 </html>
