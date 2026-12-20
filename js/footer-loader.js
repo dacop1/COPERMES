@@ -16,7 +16,7 @@
                             <p class="pie-texto">Un espacio personal donde comparto noticias que me hacen pensar y reflexiones que surgen al procesarlas. Sin agenda, sin clickbait.</p>
                         </div>
                         <div class="pie-github">
-                            <a href="https://github.com/tu-usuario" class="enlace-github" target="_blank" rel="noopener" aria-label="Mi GitHub">
+                            <a href="https://github.com/dacop1" class="enlace-github" target="_blank" rel="noopener" aria-label="Mi GitHub">
                                 <i class="bi bi-github" aria-hidden="true"></i>
                                 <span>GitHub</span>
                             </a>
