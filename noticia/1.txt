@@ -1,0 +1,10 @@
+futura primera noticia va a ser  La IA ha encontrado nuevas pistas para uno de los grandes problemas matemáticos del milenio: P=NP 
+https://interestingengineering.com/ai-robotics/openai-largest-math-release-lean-proofs
+La noticia cuenta algo bastante impresionante: OpenAI ha desarrollado una inteligencia artificial capaz de producir cientos de investigaciones matemáticas originales, con resultados que pueden ser comprobados por ordenador.
+El artículo menciona que la IA ha trabajado en problemas relacionados con la NP-dureza (NP-hardness).
+
+Para entenderlo:
+- P representa problemas que pueden resolverse eficientemente.
+- NP representa problemas cuyas soluciones pueden verificarse eficientemente.
+- NP-hard representa problemas al menos tan difíciles como los problemas más difíciles de NP.
+La IA ha producido resultados matemáticos relacionados con esta área, que es fundamental para estudiar P vs NP.
