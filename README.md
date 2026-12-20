@@ -1,319 +1,71 @@
-# News & Views
 
-> Un espacio personal de noticias que hacen pensar y reflexiones que inspiran.  
-> Proyecto educativo para alumnado de **2º DAW** (Desarrollo de Aplicaciones Web).
+<div align="center">
 
----
+# 📰 NEWS & VIEWS BY COPETE
 
-## 🎨 Identidad visual
+### 💭 Mi rincón de pensamiento
 
-| Elemento | Elección | Por qué |
-|----------|----------|---------|
-| **Fuente títulos** | `Playfair Display` | Serif elegante, literaria, con cursivas bonitas; ideal para blog personal |
-| **Fuente cuerpo** | `Inter` | Sans-serif moderna, muy legible en pantalla, pesos variables |
-| **Paleta** | Personalizada (azul acento + neutros cálidos) | Profesional, accesible, modo claro/oscuro nativo |
-| **Modo** | Claro + Oscuro (auto `prefers-color-scheme` + toggle manual) | Respeta preferencia del sistema y permite override |
+**Noticias que me importan y reflexiones sobre lo que ocurre a mi alrededor.**
 
-### Paleta - Modo Claro
-| Uso | Hex | Variable CSS |
-|-----|-----|--------------|
-| Fondo | `#FAF8F5` | `--color-fondo` |
-| Fondo alterno | `#F0EDE8` | `--color-fondo-alt` |
-| Tarjetas/Superficies | `#FFFFFF` | `--color-superficie` |
-| Texto principal | `#1F2328` | `--color-texto` |
-| Texto secundario | `#6B7280` | `--color-texto-claro` |
-| Texto suave | `#9CA3AF` | `--color-texto-suave` |
-| Bordes | `#E5E1DA` | `--color-borde` |
-| Bordes fuertes | `#D4D0C8` | `--color-borde-fuerte` |
-| **Acento (enlaces, botones)** | `#2F5BEA` | `--color-primario` |
-| Acento hover | `#254DD8` | `--color-primario-hover` |
-| Acento fondo | `#E8EEFA` | `--color-primario-claro` |
+<br>
 
-### Paleta - Modo Oscuro
-| Uso | Hex | Variable CSS |
-|-----|-----|--------------|
-| Fondo | `#0F1115` | `--color-fondo` |
-| Fondo alterno | `#0A0C0F` | `--color-fondo-alt` |
-| Tarjetas/Superficies | `#171A21` | `--color-superficie` |
-| Superficies elevadas | `#1E222A` | `--color-superficie-alt` |
-| Texto principal | `#E8EAED` | `--color-texto` |
-| Texto secundario | `#9AA0AA` | `--color-texto-claro` |
-| Texto suave | `#6B7280` | `--color-texto-suave` |
-| Bordes | `#2A2F3A` | `--color-borde` |
-| Bordes fuertes | `#3A4150` | `--color-borde-fuerte` |
-| **Acento** | `#8AA4FF` | `--color-primario` |
-| Acento hover | `#A3B8FF` | `--color-primario-hover` |
-| Acento fondo | `#1E2A4A` | `--color-primario-claro` |
+<a href="https://dacop1.github.io/News-Views-by-Copete/index.html">
+  <img src="https://img.shields.io/badge/🌐_VISITAR_WEB-00AEEF?style=for-the-badge&logo=github&logoColor=white" alt="Visitar web">
+</a>
 
-### Etiquetas de tipo (adaptadas a ambos modos)
+<br><br>
 
-| Tipo | Claro (bg/text) | Oscuro (bg/text) | Variables CSS |
-|------|-----------------|------------------|---------------|
-| Reflexión personal | `#FFF1C9` / `#8A5A00` | `#3A2E0D` / `#F5C451` | `--color-etiqueta-personal-bg` / `--color-etiqueta-personal-text` |
-| Pregunta abierta | `#E3F2FD` / `#1565C0` | `#0D2A3A` / `#93C5FD` | `--color-etiqueta-pregunta-bg` / `--color-etiqueta-pregunta-text` |
+![GitHub Pages](https://img.shields.io/badge/Hosted%20on-GitHub%20Pages-222222?style=flat&logo=github)
+![Status](https://img.shields.io/badge/Status-Online-success?style=flat)
+![Project](https://img.shields.io/badge/Project-News%20%26%20Views-blue?style=flat)
+
+</div>
 
 ---
 
-## 🌗 Toggle de tema (botón en header)
+## 🌍 Sobre el proyecto
 
-### Comportamiento
-1. **Al cargar**: Lee `localStorage['newsviews-tema']`
-   - Si no existe → usa `prefers-color-scheme` del SO
-   - Si existe `light`/`dark` → usa ese (elección explícita del usuario)
-   - Si existe `system` → sigue al SO
-2. **Click en botón**: Alterna `light` ↔ `dark` y guarda elección explícita
-3. **Cambio en SO**: Si el usuario no eligió explícitamente, sigue al SO automáticamente
+**News & Views by Copete** es un espacio personal donde comparto noticias de mi interés y reflexiones sobre los acontecimientos que nos rodean.
 
-### Prevención de clics accidentales
-- El botón tiene **feedback visual claro**: icono animado (sol ↔ luna), cambio de color, tooltip actualizado
-- `aria-pressed` indica estado actual para lectores de pantalla
-- `title` actualizado dinámicamente ("Cambiar a modo oscuro/claro")
-- Vibración háptica en móvil (10ms) si está disponible
-- Accesible por teclado: `Enter` / `Space`
+Un lugar para informarse, pensar y descubrir diferentes puntos de vista.
 
-### Estructura del botón
-```html
-<button class="boton-tema" id="toggle-tema" aria-label="Cambiar tema" aria-pressed="false">
-  <i class="bi bi-sun-fill icono-sol" aria-hidden="true"></i>   <!-- visible en modo claro -->
-  <i class="bi bi-moon-fill icono-luna" aria-hidden="true"></i>  <!-- visible en modo oscuro -->
-</button>
-```
+## ✨ Secciones principales
 
----
+<table>
+<tr>
+<td align="center" width="50%">
 
-## 📁 Estructura del proyecto
+### 📰 Noticias
 
-```
-News-Views-by-Copete/
-├── index.html           # Página principal
-├── noticias.html        # Listado de noticias
-├── reflexiones.html     # Listado de reflexiones
-├── articulos-reflexiones/
-│   ├── articulo-reflexion-1.html
-│   └── articulo-reflexion-2.html
-├── partials/
-│   ├── header.html      # Cabecera común (la inyecta header-loader.js)
-│   └── footer.html      # Pie común (lo inyecta footer-loader.js)
-├── README.md            # Este archivo
-├── assets/              # Recursos estáticos
-│   ├── favicon.svg
-│   ├── hero-placeholder.svg
-│   ├── reflexion-1.svg
-│   └── reflexion-2.svg
-├── css/
-│   └── estilos.css      # Estilos completos (reset, variables, componentes, responsive)
-└── js/
-    ├── inicio.js        # Tema inicial y raíz del sitio (se carga en <head>)
-    ├── header-loader.js # Carga la cabecera común y marca el enlace activo
-    ├── footer-loader.js # Carga el pie común
-    ├── main.js          # Plantillas, header scroll, animaciones al hacer scroll
-    └── lightbox.js      # Ampliación de imágenes
-```
+Actualidad, acontecimientos y noticias que considero interesantes.
+
+</td>
+<td align="center" width="50%">
+
+### 💭 Reflexiones
+
+Opiniones personales, pensamientos y diferentes perspectivas.
+
+</td>
+</tr>
+</table>
+
+## 🚀 Accede a la web
+
+<p align="center">
+  <a href="https://dacop1.github.io/News-Views-by-Copete/index.html">
+    <img src="https://img.shields.io/badge/ENTRAR%20EN%20NEWS%20%26%20VIEWS-Visitar%20ahora-blue?style=for-the-badge" alt="Entrar">
+  </a>
+</p>
 
 ---
 
-## 🚀 Cómo ejecutarlo
+<div align="center">
 
-### Opción A: Apertura directa
-```bash
-# Doble clic en index.html
-start index.html        # Windows
-open index.html         # macOS
-xdg-open index.html     # Linux
-```
+### 💡 Informarse, reflexionar y compartir.
 
-### Opción B: Servidor local (recomendado)
-```bash
-python -m http.server 8080
-# http://localhost:8080
-```
+*Un espacio propio, una mirada personal.*
 
----
+**© Copete**
 
-## ✏️ Cómo añadir TUS noticias
-
-Actualmente `noticias.html` solo muestra el **skeleton de carga** (la plantilla `<template data-repetir="6">` que clona `js/main.js`).
-
-Cuando quieras añadir noticias reales, crea las tarjetas dentro de `<div class="recuadro-tarjetas" id="listado-noticias">` reutilizando las clases que ya existen:
-
-```html
-<article class="tarjeta-noticia">
-  <div class="tarjeta-imagen">
-    <img src="assets/mi-noticia.jpg" alt="Descripción real de la imagen" loading="lazy">
-  </div>
-  <div class="tarjeta-contenido">
-    <h2 class="tarjeta-reflexion-titulo">
-      <a href="https://ejemplo.com/noticia" class="enlace-titulo" target="_blank" rel="noopener">Título de la noticia</a>
-    </h2>
-    <footer class="tarjeta-pie">
-      <span>Fecha de la noticia</span>
-    </footer>
-  </div>
-</article>
-```
-
-### Etiquetas de tipo disponibles:
-```html
-<span class="etiqueta-tipo etiqueta-tipo--personal">Reflexión personal</span>
-<span class="etiqueta-tipo etiqueta-tipo--pregunta">Pregunta abierta</span>
-```
-
-> **Nueva etiqueta**: Añade en `css/estilos.css` → `:root` y `html[data-theme="dark"]`:
-> ```css
-> --color-etiqueta-nueva-bg: #HEX_CLARO;
-> --color-etiqueta-nueva-text: #HEX_CLARO_TEXTO;
-> ```
-> Y crea la clase `.etiqueta-tipo--nueva` reutilizando esas variables en ambos temas.
-
----
-
-## 🧱 Qué verás en el código (guía 2º DAW)
-
-### HTML (`index.html`) — Semántica y Accesibilidad
-| Concepto | Dónde verlo |
-|----------|-------------|
-| **Landmarks** (`header`, `main`, `section`, `footer`, `article`) | Estructura completa |
-| **ARIA** (`aria-labelledby`, `role="list"`, `role="listitem"`, `aria-pressed`, `aria-label`) | Secciones, grids, botón tema |
-| **Jerarquía headings** (`h1` → `h2` → `h3`...) | Cada sección tiene su `h2`, tarjetas `h3` |
-| **Imágenes accesibles** (`alt` descriptivo, `loading="lazy"`) | Todas las `<img>` |
-| **Meta tags SEO** (`description`, `viewport`, `charset`, `author`) | `<head>` |
-| **Favicon SVG** (vectorial) | `<link rel="icon">` |
-| **Comentarios educativos** | Guían dónde añadir contenido |
-
-### CSS (`css/estilos.css`) — Arquitectura Moderna
-| Concepto | Dónde verlo |
-|----------|-------------|
-| **Custom Properties** | `:root` — colores, spacing, tipografía, sombras, radios, transiciones |
-| **Modo oscuro automático + manual** | `html[data-theme="dark"]` (lo gestiona `js/inicio.js` con `prefers-color-scheme` + `localStorage`) |
-| **Reset moderno** | `box-sizing`, `margin/ padding: 0`, `font-size: 62.5%` |
-| **Nombres de clase en español** | `.tarjeta-noticia`, `.boton-tema`, `.pie-pagina` |
-| **Mobile First** | Media queries `min-width` (768, 1024, 1280) |
-| **Clamp() fluido** | `.titulo-hero { font-size: clamp(...) }` |
-| **Grid / Flexbox** | `.recuadro-tarjetas`, header, footer |
-| **Aspect-ratio** | `.tarjeta-imagen { aspect-ratio: 16/9 }` |
-| **Focus visible** | `:focus-visible` en botones, enlaces, toggle tema, paginación… |
-| **Prefers-reduced-motion** | `@media (prefers-reduced-motion: reduce)` |
-| **Prefers-contrast** | `@media (prefers-contrast: high)` |
-| **Print styles** | `@media print` |
-| **Animaciones escalonadas** | `@keyframes` + `animation-delay` en `:nth-child` |
-| **Decoraciones CSS** | `::before`, `::after` para líneas, gradientes sutiles |
-| **Toggle tema** | `.boton-tema` muestra sol o luna según `data-theme` |
-
-### JavaScript (`js/`) — Vanilla JS Modular
-| Concepto | Dónde verlo |
-|----------|-------------|
-| **Scope aislado** | IIFEs en todos los scripts, sin contaminar `window` |
-| **Persistencia localStorage** | `guardarTema()` / `obtenerTemaGuardado()` en `inicio.js` |
-| **Detección sistema** | `matchMedia('(prefers-color-scheme: dark)')` |
-| **Event listeners pasivos** | `window.addEventListener('scroll', ..., { passive: true })` |
-| **IntersectionObserver** | Animaciones de entrada al hacer scroll en `main.js` |
-| **Clonado de plantillas** | `template[data-repetir]` para el skeleton de noticias |
-| **Carga de parciales** | `fetch` de `partials/header.html` y `partials/footer.html` con fallback |
-| **Accesibilidad** | `aria-pressed`, `title` dinámico, focus en lightbox, Escape para cerrar |
-| **No dependencias** | Cero librerías JS, solo APIs nativas |
-
----
-
-## 🎨 Personalización rápida
-
-### Cambiar color de acento principal
-Edita `css/estilos.css` → `:root`:
-```css
-:root {
-  --color-primario: #TU_AZUL;        /* Modo claro */
-  --color-primario-hover: #TU_HOVER;
-  --color-primario-claro: #TU_FONDO_AZUL;
-}
-```
-Y en modo oscuro:
-```css
-html[data-theme="dark"] {
-    --color-primario: #TU_AZUL_CLARO;
-    --color-primario-hover: #TU_HOVER_CLARO;
-    --color-primario-claro: #TU_FONDO_OSCURO_AZUL;
-}
-```
-
-### Cambiar tipografía
-```css
-:root {
-  --fuente-titulos: 'Tu-Fuente-Serif', Georgia, serif;
-  --fuente-cuerpo: 'Tu-Fuente-Sans', system-ui, sans-serif;
-}
-```
-
-### Forzar modo claro/oscuro (para testing)
-En `index.html`:
-```html
-<html lang="es" data-theme="dark">  <!-- o "light" -->
-```
-
-### Enlace GitHub en el footer
-```html
-<a href="https://github.com/TU-USUARIO" class="enlace-github" target="_blank" rel="noopener">
-```
-
----
-
-## 📦 Despliegue
-
-### Netlify / Vercel / GitHub Pages / Cloudflare Pages
-1. Sube la carpeta completa a un repo Git
-2. Conecta el repo en el proveedor
-3. Build command: *ninguno* (sitio estático)
-4. Publish directory: `/` (raíz)
-
-> **Coste**: 0€ en planes gratuitos.
-
----
-
-## ✅ Checklist de calidad (antes de entregar)
-
-- [ ] HTML valida en [validator.w3.org](https://validator.w3.org/)
-- [ ] CSS valida en [jigsaw.w3.org/css-validator](https://jigsaw.w3.org/css-validator/)
-- [ ] Lighthouse > 90 en Performance, Accessibility, Best Practices, SEO
-- [ ] Navegable **solo con teclado** (Tab, Enter, Escape, Space en botón tema)
-- [ ] Funciona con **screen reader** (NVDA, VoiceOver, JAWS) - `aria-pressed` en toggle
-- [ ] Responsive en móvil (375px), tablet (768px), desktop (1440px)
-- [ ] `prefers-reduced-motion` respeta animaciones
-- [ ] `prefers-color-scheme` alterna modo claro/oscuro automáticamente
-- [ ] Toggle tema funciona y persiste en localStorage
-- [ ] Imágenes tienen `alt` significativo (no "imagen 1")
-- [ ] Console sin errores ni warnings
-- [ ] **Tus noticias añadidas** y funcionando
-
----
-
-## 📚 Recursos para seguir aprendiendo
-
-| Tema | Enlace |
-|------|--------|
-| HTML Semántico | <https://developer.mozilla.org/es/docs/Glossary/Semantics> |
-| CSS Custom Properties | <https://developer.mozilla.org/es/docs/Web/CSS/Using_CSS_custom_properties> |
-| BEM en español | <https://getbem.com/introduction/> |
-| Modo oscuro CSS | <https://web.dev/prefers-color-scheme/> |
-| localStorage | <https://developer.mozilla.org/es/docs/Web/API/Window/localStorage> |
-| Accesibilidad Web (WCAG) | <https://www.w3.org/WAI/WCAG21/quickref/> |
-| IntersectionObserver | <https://developer.mozilla.org/es/docs/Web/API/IntersectionObserver_API> |
-| Mobile First | <https://developer.mozilla.org/es/docs/Web/Progressive_web_apps/Responsive/Mobile_first> |
-| Variable Fonts / Playfair | <https://fonts.google.com/specimen/Playfair+Display> |
-| Vanilla JS Patterns | <https://github.com/mjavascript/mastering-modular-javascript> |
-
----
-
-## 📄 Licencia
-
-- **Contenido** (textos, imágenes): [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
-- **Código** (HTML, CSS, JS): [MIT](https://opensource.org/licenses/MIT)
-
----
-
-## 👨‍💻 Autor
-
-**Copete** — Alumno 2º DAW  
-¿Preguntas? ¿Sugerencias? → Abre un *issue* o escríbeme.
-
----
-
-> *"El código se escribe para que lo lean humanos, y solo incidentalmente para que lo ejecuten máquinas."*  
-> — Harold Abelson, SICP
+</div>
