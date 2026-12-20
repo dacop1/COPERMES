@@ -1,9 +1,10 @@
 /**
- * News & Views - Carga la cabecera común en todas las páginas.
+ * Copermes - Carga la cabecera común en todas las páginas.
  */
 (function () {
     const script = document.currentScript;
     const RAIZ = window.RAIZ_SITIO || new URL('../', script ? script.src : window.location.href).href;
+    const VERSION = '2';
     const PAGINA_ACTUAL = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
     const NAVEGACION = [
         { archivo: 'index.html', texto: 'Inicio' },
@@ -37,7 +38,7 @@
         cabecera.innerHTML = `
             <div class="contenedor">
                 <div class="identidad-sitio">
-                    <p class="titulo-sitio">News <span class="ampersand">&amp;</span> Views</p>
+                    <p class="titulo-sitio">Copermes</p>
                 </div>
                 <nav class="navegacion-principal" aria-label="Navegación principal">
                     <ul class="lista-navegacion"></ul>
@@ -68,7 +69,7 @@
         if (!contenedor) return;
 
         try {
-            const respuesta = await fetch(new URL('partials/header.html', RAIZ));
+            const respuesta = await fetch(new URL(`partials/header.html?v=${VERSION}`, RAIZ));
             if (!respuesta.ok) {
                 throw new Error(`Error cargando cabecera: ${respuesta.status}`);
             }

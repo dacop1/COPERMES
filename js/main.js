@@ -1,5 +1,5 @@
 /**
- * News & Views - Script principal
+ * Copermes - Script principal
  * Funcionalidades:
  *  - Clonado de plantillas repetidas
  *  - Header con sombra al scroll

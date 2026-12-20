@@ -1,5 +1,5 @@
 /**
- * News & Views - Lightbox para imágenes
+ * Copermes - Lightbox para imágenes
  * Permite ampliar imágenes al hacer click y cerrar con botón, Escape o click fuera.
  */
 (function () {

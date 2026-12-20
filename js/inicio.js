@@ -1,12 +1,12 @@
 /**
- * News & Views - Arranque
+ * Copermes - Arranque
  * Se carga en el <head> para fijar el tema antes de pintar y calcular la raíz del sitio.
  */
 (function () {
     const script = document.currentScript;
     window.RAIZ_SITIO = new URL('../', script ? script.src : window.location.href).href;
 
-    const CLAVE_TEMA = 'newsviews-tema';
+    const CLAVE_TEMA = 'copermes-tema';
     const mediaOscuro = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
     let temaActual = 'light';
     let temaExplicito = false;

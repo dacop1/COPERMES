@@ -1,5 +1,5 @@
 /**
- * News & Views - Botón de compartir artículos
+ * Copermes - Botón de compartir artículos
  * Funcionalidades:
  *  - Menú nativo de compartir (Web Share API) si está disponible
  *  - Panel alternativo con redes sociales, correo y copiar enlace
