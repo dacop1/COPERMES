@@ -37,7 +37,7 @@
         cabecera.innerHTML = `
             <div class="contenedor">
                 <div class="identidad-sitio">
-                    <p class="titulo-sitio">News <em>&</em> Views</p>
+                    <p class="titulo-sitio">News &amp; Views</p>
                 </div>
                 <nav class="navegacion-principal" aria-label="Navegación principal">
                     <ul class="lista-navegacion"></ul>
