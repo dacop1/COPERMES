@@ -12,7 +12,7 @@
                 <div class="contenedor">
                     <div class="recuadro-pie">
                         <div class="pie-seccion--principal">
-                            <p class="pie-titulo">News &amp; Views</p>
+                            <p class="pie-titulo">News <span class="ampersand">&amp;</span> Views</p>
                             <p class="pie-texto">Un espacio personal donde comparto noticias que me hacen pensar y reflexiones que surgen al procesarlas. Sin agenda, sin clickbait.</p>
                         </div>
                         <div class="pie-github">

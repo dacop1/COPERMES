@@ -442,6 +442,14 @@ html[data-theme="dark"] .boton-tema .icono-luna {
     flex-shrink: 0;
 }
 
+/* Ampersand con la fuente de cuerpo para que no salga la versión decorativa de Playfair */
+.titulo-sitio .ampersand,
+.pie-titulo .ampersand {
+    font-family: var(--fuente-cuerpo);
+    font-weight: var(--peso-normal);
+    font-style: normal;
+}
+
 .titulo-sitio {
     margin: 0;
     font-family: var(--fuente-titulos);
