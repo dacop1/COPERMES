@@ -89,7 +89,15 @@
 
 ```
 News-Views-by-Copete/
-├── index.html           # Página principal (única página HTML)
+├── index.html           # Página principal
+├── noticias.html        # Listado de noticias
+├── reflexiones.html     # Listado de reflexiones
+├── articulos-reflexiones/
+│   ├── articulo-reflexion-1.html
+│   └── articulo-reflexion-2.html
+├── partials/
+│   ├── header.html      # Cabecera común (la inyecta header-loader.js)
+│   └── footer.html      # Pie común (lo inyecta footer-loader.js)
 ├── README.md            # Este archivo
 ├── assets/              # Recursos estáticos
 │   ├── favicon.svg
@@ -99,7 +107,11 @@ News-Views-by-Copete/
 ├── css/
 │   └── estilos.css      # Estilos completos (reset, variables, componentes, responsive)
 └── js/
-    └── main.js          # JS modular (tema, header scroll, lazy loading, animaciones)
+    ├── inicio.js        # Tema inicial y raíz del sitio (se carga en <head>)
+    ├── header-loader.js # Carga la cabecera común y marca el enlace activo
+    ├── footer-loader.js # Carga el pie común
+    ├── main.js          # Plantillas, header scroll, lazy loading, animaciones
+    └── lightbox.js      # Ampliación de imágenes
 ```
 
 ---
