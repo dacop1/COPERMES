@@ -5,6 +5,7 @@
     const script = document.currentScript;
     const RAIZ = window.RAIZ_SITIO || new URL('../', script ? script.src : window.location.href).href;
     const SELECTOR = '.pie-pagina-placeholder';
+    const VERSION = '2';
 
     function inyectarFooterFallback(contenedor) {
         contenedor.outerHTML = `
@@ -36,7 +37,7 @@
         if (!contenedor) return;
 
         try {
-            const respuesta = await fetch(new URL('partials/footer.html', RAIZ));
+            const respuesta = await fetch(new URL(`partials/footer.html?v=${VERSION}`, RAIZ));
             if (!respuesta.ok) {
                 throw new Error(`Error cargando footer: ${respuesta.status}`);
             }
