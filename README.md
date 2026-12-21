@@ -9,7 +9,7 @@
 
 <br>
 
-<a href="https://dacop1.github.io/News-Views-by-Copete/index.html">
+<a href="https://dacop1.github.io/COPERMES/index.html">
   <img src="https://img.shields.io/badge/🌐_VISITAR_WEB-00AEEF?style=for-the-badge&logo=github&logoColor=white" alt="Visitar web">
 </a>
 
@@ -53,7 +53,7 @@ Opiniones personales, pensamientos y diferentes perspectivas.
 ## 🚀 Accede a la web
 
 <p align="center">
-  <a href="https://dacop1.github.io/News-Views-by-Copete/index.html">
+  <a href="https://dacop1.github.io/COPERMES/index.html">
     <img src="https://img.shields.io/badge/ENTRAR%20EN%20NEWS%20%26%20VIEWS-Visitar%20ahora-blue?style=for-the-badge" alt="Entrar">
   </a>
 </p>
