@@ -168,6 +168,8 @@ body {
 main {
     flex: 1 0 auto; /* Crece para empujar el footer abajo */
     width: 100%;
+    display: flex;
+    flex-direction: column;
 }
 
 footer {
@@ -817,23 +819,21 @@ html[data-theme="dark"] .boton-tema .icono-luna {
    ============================================ */
 
 .pie-pagina {
-    background-color: var(--color-fondo);
+    background-color: var(--color-fondo-alt);
     color: var(--color-texto);
     padding: var(--espacio-16) 0 var(--espacio-8);
     border-top: 1px solid var(--color-borde);
     position: relative;
 
-    /* Gradiente de fondo sutil */
-    background-image:
-        linear-gradient(180deg,
-            transparent 0%,
-            var(--color-fondo-alt) 40%,
-            var(--color-fondo-alt) 100%
-        ),
-        radial-gradient(ellipse 60% 40% at 50% 0%, var(--color-primario-claro) 0%, transparent 70%);
+    /* Resplandor sutil que se desvanece antes de tocar los bordes */
+    background-image: radial-gradient(
+        ellipse 50% 45% at 50% 0%,
+        var(--color-primario-claro) 0%,
+        transparent 70%
+    );
     background-repeat: no-repeat;
-    background-size: 100% 100%, 120% 80%;
-    background-position: top, center top;
+    background-size: 100% 100%;
+    background-position: top center;
 }
 
 .pie-pagina::before {
@@ -951,6 +951,7 @@ html[data-theme="dark"] .boton-tema .icono-luna {
    ============================================ */
 
 .seccion-hero {
+    flex: 1 0 auto;
     padding: calc(var(--offset-cabecera) + var(--espacio-8)) var(--espacio-4) var(--espacio-12);
     background-color: var(--color-fondo);
     position: relative;
@@ -960,9 +961,7 @@ html[data-theme="dark"] .boton-tema .icono-luna {
     content: '';
     position: absolute;
     inset: 0;
-    background:
-        radial-gradient(ellipse 80% 50% at 50% 0%, var(--color-fondo-alt) 0%, transparent 70%),
-        radial-gradient(ellipse 60% 40% at 100% 100%, var(--color-primario-claro) 0%, transparent 60%);
+    background: radial-gradient(ellipse 55% 55% at 50% 0%, var(--color-fondo-alt) 0%, transparent 70%);
     opacity: 0.5;
     pointer-events: none;
 }
