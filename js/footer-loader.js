@@ -5,7 +5,7 @@
     const script = document.currentScript;
     const RAIZ = window.RAIZ_SITIO || new URL('../', script ? script.src : window.location.href).href;
     const SELECTOR = '.pie-pagina-placeholder';
-    const VERSION = '3';
+    const VERSION = '4';
 
     function inyectarFooterFallback(contenedor) {
         contenedor.outerHTML = `
@@ -13,7 +13,7 @@
                 <div class="contenedor">
                     <div class="recuadro-pie">
                         <div class="pie-seccion--principal">
-                            <p class="pie-titulo">Copermes</p>
+                            <p class="pie-titulo">COPERMES</p>
                             <p class="pie-texto">Un espacio personal donde comparto noticias que me hacen pensar y reflexiones que surgen al procesarlas. Sin agenda, sin clickbait.</p>
                         </div>
                         <div class="pie-github">
@@ -24,7 +24,7 @@
                         </div>
                     </div>
                     <div class="pie-copyright">
-                        <p>© 2026 Copermes por Copete. Hecho con curiosidad y café.</p>
+                        <p>© 2026 COPERMES por Copete. Hecho con curiosidad y café.</p>
                     </div>
                 </div>
             </footer>
